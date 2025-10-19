@@ -21,7 +21,7 @@ public class ProductController {
     private final CategoryRepository categoryRepository;
     private final ProductMapper productMapper;
 
-    // GET all products (optionally filtered by category)
+    // Get all products (optionally filtered by category)
     @GetMapping("")
     public List<ProductDto> getAll(@RequestParam(name = "categoryId", required = false) Long categoryId) {
         List<Product> products;
@@ -34,7 +34,7 @@ public class ProductController {
     }
 
 
-    // POST create new product
+    // Create new product
     @PostMapping
     public ResponseEntity<ProductDto> createProduct(@RequestBody ProductDto productDto,UriComponentsBuilder uriBuilder) {
 
@@ -50,7 +50,7 @@ public class ProductController {
         return ResponseEntity.created(uri).body(productMapper.toDto(product));
     }
 
-    // PUT update product
+    // Update product
     @PutMapping("/{id}")
     public ResponseEntity<ProductDto> updateProduct(@PathVariable Long id, @RequestBody ProductDto productDto) {
         var product = productRepository.findById(id).orElse(null);

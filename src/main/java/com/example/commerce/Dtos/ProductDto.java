@@ -15,5 +15,5 @@ public class ProductDto {
     private String name;
     private String description;
     private BigDecimal price;
-    private Long categoryId; // ✅ juste l'ID, pas l'objet Category
+    private Long categoryId;
 }

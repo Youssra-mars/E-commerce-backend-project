@@ -11,7 +11,6 @@ public class UserMapper {
 
     public UserDto toDto(User user) {
         if (user == null) return null;
-
         UserDto dto = new UserDto();
         dto.setId(user.getId());
         dto.setName(user.getName());
@@ -39,7 +38,6 @@ public class UserMapper {
 
     public void update(UpdateUserRequest request, User user) {
         if (request == null || user == null) return;
-
         if (request.getName() != null) user.setName(request.getName());
         if (request.getEmail() != null) user.setEmail(request.getEmail());
     }
